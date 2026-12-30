@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { track } from '@vercel/analytics'
 import { useEffect, useRef, useState } from 'react'
 import { parseGitHubOwnerRepoInput, parseGitHubProfileInput } from '@/lib/parse-github-profile'
 
@@ -48,6 +49,12 @@ export function Landing() {
           {error ? <p id="city-error" className="form-error" role="alert">{error}</p> : null}
         </form>
         <p className="city-examples">Try <Link href="/torvalds">torvalds</Link><span> · </span><Link href="/sindresorhus">sindresorhus</Link><span> · </span><button type="button" onClick={() => inputRef.current?.focus()}>or your own</button></p>
+        <aside className="landing-sponsor" aria-label="Affiliate advertisement">
+          <span className="landing-sponsor-label">Ad · Affiliate link</span>
+          <a href="https://coderabbit.link/hPCDH0Q" target="_blank" rel="sponsored noopener noreferrer" onClick={() => track('coderabbit_click', { placement: 'home_inline' })}>
+            CodeRabbit — AI code reviews on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </main>
   )
